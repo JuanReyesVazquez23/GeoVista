@@ -1,3 +1,7 @@
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+
 // Proxy same-origin para la API: el navegador solo ve https://tu-dominio
 // y este function reenvía a la API HTTP de Somee del lado servidor
 // (entre servidores no aplica el bloqueo de mixed content).
@@ -38,4 +42,4 @@ export default async function handler(req, res) {
   } catch (err) {
     res.status(502).json({ error: 'API no disponible', detail: String((err && err.message) || err) });
   }
-}
+};
